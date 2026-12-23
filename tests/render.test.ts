@@ -47,7 +47,9 @@ describe('renderer', () => {
   it('refuses frames outside the episode', async () => {
     await expect(host.hashes(smokeTimeline(), W, H, [90])).rejects.toThrow(/outside 0-89/);
   });
-  it('produces a playable file from fixture speech', async () => {
+  it('produces a playable file from fixture speech', { timeout: 150_000 }, async () => {
+    // Small frames: this checks the finished file, and CI draws without a graphics card.
+    const [width, height] = [W / 2, H / 2];
     const e = raw(1);
     e.scenes[0].beats = e.scenes[0].beats.slice(2, 3);
     const { timeline: tl, audio } = await compile(e);
@@ -56,11 +58,11 @@ describe('renderer', () => {
     const out = join(dir, 'x.mp4');
     await host.capture(
       tl,
-      W,
-      H,
+      width,
+      height,
       join(dir, 'f'),
       Array.from({ length: tl.totalFrames }, (_, i) => i),
-      { workers: 3, deadline: Date.now() + 50_000 },
+      { workers: 3, deadline: Date.now() + 120_000 },
     );
     await encode({
       framesDir: join(dir, 'f'),
@@ -70,7 +72,7 @@ describe('renderer', () => {
       out,
       draft: true,
     });
-    expect((await checkMedia(out, tl, { width: W, height: H })).filter((c) => !c.ok)).toEqual([]);
+    expect((await checkMedia(out, tl, { width, height })).filter((c) => !c.ok)).toEqual([]);
   });
   it('stops at the job time limit', async () => {
     await expect(
