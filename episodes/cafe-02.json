@@ -1,0 +1,375 @@
+{
+  "$schema": "../assets/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "smoko-002",
+  "title": "The quiet room",
+  "seed": 29,
+  "style": "smoko-retro",
+  "cast": [
+    {
+      "id": "wally",
+      "asset": "wombat-v1",
+      "voice": "wally-au"
+    },
+    {
+      "id": "pip",
+      "asset": "cockatoo-v1",
+      "voice": "pip-au"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "kitchen",
+      "set": "office-kitchen-v1",
+      "lighting": "afternoon",
+      "stage": {
+        "actors": [
+          {
+            "actor": "wally",
+            "anchor": "door",
+            "face": "mark_left",
+            "lookAt": "camera",
+            "emotion": "smug"
+          },
+          {
+            "actor": "pip",
+            "anchor": "fridge_top",
+            "face": "camera",
+            "lookAt": "camera",
+            "emotion": "deadpan"
+          }
+        ],
+        "props": [
+          {
+            "prop": "mug",
+            "heldBy": "wally",
+            "hand": "handR"
+          },
+          {
+            "prop": "kettle",
+            "state": "boiling"
+          },
+          {
+            "prop": "door",
+            "state": "open"
+          },
+          {
+            "prop": "biscuit_tin_lid",
+            "at": "tin_top"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "id": "enter",
+          "camera": {
+            "preset": "establishing",
+            "target": "wally",
+            "azimuthDeg": 6
+          },
+          "actions": [
+            {
+              "actor": "wally",
+              "clip": "walk",
+              "to": "mark_left",
+              "face": "camera",
+              "speed": 1.1,
+              "offsetSec": 0.15
+            },
+            {
+              "actor": "pip",
+              "clip": "look_at",
+              "target": "wally",
+              "offsetSec": 0.8
+            }
+          ],
+          "waitForActions": true
+        },
+        {
+          "id": "plan",
+          "camera": {
+            "preset": "medium",
+            "target": "wally",
+            "azimuthDeg": 16,
+            "move": {
+              "kind": "dolly",
+              "amount": 0.08
+            },
+            "distanceScale": 1.34
+          },
+          "dialogue": {
+            "speaker": "wally",
+            "text": "I've blocked out an hour for deep work. No distractions.",
+            "emotion": "smug",
+            "delivery": "very pleased with himself",
+            "leadSec": 0.25,
+            "pauseAfterSec": 0.3,
+            "pauses": [
+              {
+                "afterWord": "work",
+                "sec": 0.2
+              }
+            ],
+            "emphasis": ["hour", "no"]
+          },
+          "actions": [
+            {
+              "actor": "wally",
+              "clip": "gesture",
+              "variant": "open",
+              "hand": "handL",
+              "at": "word:blocked",
+              "durationSec": 1.6
+            },
+            {
+              "actor": "wally",
+              "clip": "gesture",
+              "variant": "chop",
+              "hand": "handL",
+              "at": "word:no",
+              "offsetSec": -0.15,
+              "durationSec": 1.3
+            },
+            {
+              "actor": "wally",
+              "clip": "expression",
+              "emotion": "deadpan",
+              "at": "word:no",
+              "offsetSec": -0.1
+            }
+          ]
+        },
+        {
+          "id": "click",
+          "camera": {
+            "preset": "insert",
+            "target": "kettle",
+            "azimuthDeg": -10,
+            "move": {
+              "kind": "dolly",
+              "amount": 0.1
+            }
+          },
+          "props": [
+            {
+              "prop": "kettle",
+              "state": "off",
+              "offsetSec": 0.5
+            }
+          ],
+          "holdSec": 1.05
+        },
+        {
+          "id": "temptation",
+          "camera": {
+            "preset": "establishing",
+            "target": "wally",
+            "azimuthDeg": 24,
+            "distanceScale": 0.92
+          },
+          "actions": [
+            {
+              "actor": "wally",
+              "clip": "react",
+              "variant": "recoil",
+              "durationSec": 0.6
+            },
+            {
+              "actor": "wally",
+              "clip": "expression",
+              "emotion": "surprised"
+            },
+            {
+              "actor": "wally",
+              "clip": "look_at",
+              "target": "kettle"
+            },
+            {
+              "actor": "wally",
+              "clip": "walk",
+              "to": "counter_front",
+              "face": "kettle",
+              "speed": 1.7,
+              "offsetSec": 0.35
+            }
+          ],
+          "waitForActions": true
+        },
+        {
+          "id": "caught",
+          "camera": {
+            "preset": "reverse",
+            "target": "pip",
+            "azimuthDeg": 24
+          },
+          "dialogue": {
+            "speaker": "pip",
+            "text": "Thought you were working?",
+            "emotion": "deadpan",
+            "delivery": "dry, mildly curious",
+            "leadSec": 0.25,
+            "pauseAfterSec": 0.35,
+            "emphasis": ["working"]
+          },
+          "actions": [
+            {
+              "actor": "pip",
+              "clip": "look_at",
+              "target": "wally"
+            },
+            {
+              "actor": "pip",
+              "clip": "head_tilt",
+              "direction": "right",
+              "at": "word:working",
+              "offsetSec": -0.2,
+              "durationSec": 1.3
+            }
+          ]
+        },
+        {
+          "id": "research",
+          "camera": {
+            "preset": "medium",
+            "target": "wally",
+            "azimuthDeg": -10,
+            "move": {
+              "kind": "dolly",
+              "amount": 0.14
+            }
+          },
+          "dialogue": {
+            "speaker": "wally",
+            "text": "This is research. I'm benchmarking the tea.",
+            "emotion": "smug",
+            "delivery": "confident, recovering fast",
+            "leadSec": 0.95,
+            "pauseAfterSec": 0.2,
+            "pauses": [
+              {
+                "afterWord": "research",
+                "sec": 0.25
+              }
+            ],
+            "emphasis": ["research", "benchmarking"]
+          },
+          "actions": [
+            {
+              "actor": "wally",
+              "clip": "freeze",
+              "durationSec": 0.35
+            },
+            {
+              "actor": "wally",
+              "clip": "turn",
+              "face": "camera",
+              "offsetSec": 0.35,
+              "durationSec": 0.5
+            },
+            {
+              "actor": "wally",
+              "clip": "look_at",
+              "target": "camera",
+              "offsetSec": 0.4
+            },
+            {
+              "actor": "wally",
+              "clip": "gesture",
+              "variant": "open",
+              "hand": "handL",
+              "at": "word:research",
+              "offsetSec": -0.15,
+              "durationSec": 1.0
+            },
+            {
+              "actor": "wally",
+              "clip": "gesture",
+              "variant": "raise",
+              "hand": "handR",
+              "at": "word:benchmarking",
+              "offsetSec": -0.1,
+              "durationSec": 1.7
+            }
+          ]
+        },
+        {
+          "id": "judged",
+          "camera": {
+            "preset": "reaction",
+            "target": "pip",
+            "azimuthDeg": -4
+          },
+          "actions": [
+            {
+              "actor": "pip",
+              "clip": "look_at",
+              "target": "camera",
+              "offsetSec": 0.35
+            },
+            {
+              "actor": "pip",
+              "clip": "blink",
+              "offsetSec": 0.9
+            }
+          ],
+          "sfx": [
+            {
+              "id": "clock_tick",
+              "offsetSec": 0.5
+            }
+          ],
+          "holdSec": 1.3
+        },
+        {
+          "id": "hold",
+          "camera": {
+            "preset": "closeup",
+            "target": "wally",
+            "azimuthDeg": 0
+          },
+          "actions": [
+            {
+              "actor": "wally",
+              "clip": "freeze",
+              "durationSec": 1.6
+            },
+            {
+              "actor": "wally",
+              "clip": "look_at",
+              "target": "pip",
+              "offsetSec": 0.35
+            },
+            {
+              "actor": "wally",
+              "clip": "look_at",
+              "target": "camera",
+              "offsetSec": 0.95
+            },
+            {
+              "actor": "wally",
+              "clip": "expression",
+              "emotion": "deadpan",
+              "offsetSec": 0.9
+            }
+          ],
+          "sfx": [
+            {
+              "id": "clock_tick",
+              "offsetSec": 0.2
+            },
+            {
+              "id": "clock_tick",
+              "offsetSec": 1.2
+            }
+          ],
+          "holdSec": 1.6
+        }
+      ]
+    }
+  ],
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  }
+}

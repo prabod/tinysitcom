@@ -1,0 +1,117 @@
+{
+  "wally-au": {
+    "description": "Wally: low, over-serious British English male. Kokoro has no Australian voice.",
+    "gainDb": 0,
+    "providers": {
+      "kokoro": {
+        "voiceId": "bm_george",
+        "model": "Kokoro-82M-v1.0-ONNX-timestamped@dd4401a9",
+        "speed": 1.03,
+        "pitchSemitones": -1
+      },
+      "elevenlabs": {
+        "voiceIdEnv": "ELEVENLABS_VOICE_WALLY",
+        "model": "eleven_multilingual_v2",
+        "speed": 1,
+        "pitchSemitones": 0,
+        "settings": {
+          "stability": 0.45,
+          "similarity_boost": 0.75,
+          "style": 0.35
+        }
+      }
+    }
+  },
+  "pip-au": {
+    "description": "Pip: dry, light British English female, raised slightly.",
+    "gainDb": 0,
+    "providers": {
+      "kokoro": {
+        "voiceId": "bf_emma",
+        "model": "Kokoro-82M-v1.0-ONNX-timestamped@dd4401a9",
+        "speed": 0.98,
+        "pitchSemitones": 1.5
+      },
+      "elevenlabs": {
+        "voiceIdEnv": "ELEVENLABS_VOICE_PIP",
+        "model": "eleven_multilingual_v2",
+        "speed": 1,
+        "pitchSemitones": 0,
+        "settings": {
+          "stability": 0.6,
+          "similarity_boost": 0.75,
+          "style": 0.15
+        }
+      }
+    }
+  },
+  "moira": {
+    "description": "Moira: bright, brisk British English female.",
+    "gainDb": 0,
+    "providers": {
+      "kokoro": {
+        "voiceId": "bf_isabella",
+        "model": "Kokoro-82M-v1.0-ONNX-timestamped@dd4401a9",
+        "speed": 1.04,
+        "pitchSemitones": 0
+      },
+      "elevenlabs": {
+        "voiceIdEnv": "ELEVENLABS_VOICE_MOIRA",
+        "model": "eleven_multilingual_v2",
+        "speed": 1,
+        "pitchSemitones": 0,
+        "settings": {
+          "stability": 0.5,
+          "similarity_boost": 0.75,
+          "style": 0.3
+        }
+      }
+    }
+  },
+  "teddy": {
+    "description": "Teddy: eager American English male.",
+    "gainDb": 0,
+    "providers": {
+      "kokoro": {
+        "voiceId": "am_michael",
+        "model": "Kokoro-82M-v1.0-ONNX-timestamped@dd4401a9",
+        "speed": 1.03,
+        "pitchSemitones": 1
+      },
+      "elevenlabs": {
+        "voiceIdEnv": "ELEVENLABS_VOICE_TEDDY",
+        "model": "eleven_multilingual_v2",
+        "speed": 1,
+        "pitchSemitones": 0,
+        "settings": {
+          "stability": 0.45,
+          "similarity_boost": 0.75,
+          "style": 0.3
+        }
+      }
+    }
+  },
+  "gus": {
+    "description": "Gus: slow, hushed British English male.",
+    "gainDb": 0,
+    "providers": {
+      "kokoro": {
+        "voiceId": "bm_lewis",
+        "model": "Kokoro-82M-v1.0-ONNX-timestamped@dd4401a9",
+        "speed": 0.94,
+        "pitchSemitones": -0.5
+      },
+      "elevenlabs": {
+        "voiceIdEnv": "ELEVENLABS_VOICE_GUS",
+        "model": "eleven_multilingual_v2",
+        "speed": 1,
+        "pitchSemitones": 0,
+        "settings": {
+          "stability": 0.65,
+          "similarity_boost": 0.75,
+          "style": 0.1
+        }
+      }
+    }
+  }
+}

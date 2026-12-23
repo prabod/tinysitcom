@@ -1,0 +1,37 @@
+{
+  "id": "cockatoo-v1",
+  "name": "Pip",
+  "species": "cockatoo",
+  "description": "Pip: a dry, pale blue cockatoo with an expressive crest.",
+  "builder": "cockatoo",
+  "captionColor": "#8fdcff",
+  "dims": {
+    "height": 1.0,
+    "eyeHeight": 0.72,
+    "faceHalfHeight": 0.24,
+    "halfWidth": 0.28,
+    "hip": 0.08,
+    "shoulderHeight": 0.52,
+    "armLength": 0.32,
+    "stride": 0.3,
+    "walkSpeed": 0.5
+  },
+  "palette": {
+    "fur": "#a9d3ea",
+    "furDark": "#6fa6c8",
+    "furLight": "#dff1f8",
+    "paw": "#5c6470",
+    "nose": "#434c5a",
+    "ear": "#ffb65c",
+    "eye": "#fffaf0",
+    "pupil": "#17171c",
+    "brow": "#4b7fa3",
+    "mouth": "#3a1a22",
+    "tongue": "#c9646c",
+    "teeth": "#fff6e0",
+    "collar": "#7d2f4a",
+    "tie": "#7d2f4a",
+    "badge": "#fdf6e3",
+    "accent": "#ff9f45"
+  }
+}

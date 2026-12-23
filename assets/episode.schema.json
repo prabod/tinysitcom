@@ -1,0 +1,1387 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483648
+    },
+    "style": {
+      "type": "string",
+      "enum": [
+        "smoko-retro"
+      ]
+    },
+    "cast": {
+      "minItems": 1,
+      "maxItems": 4,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "asset": {
+            "type": "string",
+            "enum": [
+              "wombat-v1",
+              "cockatoo-v1",
+              "moira-v1",
+              "teddy-v1",
+              "gus-v1"
+            ]
+          },
+          "voice": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          }
+        },
+        "required": [
+          "id",
+          "asset",
+          "voice"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "scenes": {
+      "minItems": 1,
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "set": {
+            "type": "string",
+            "enum": [
+              "office-kitchen-v1"
+            ]
+          },
+          "lighting": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "stage": {
+            "type": "object",
+            "properties": {
+              "actors": {
+                "minItems": 1,
+                "maxItems": 4,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "actor": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                    },
+                    "anchor": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                    },
+                    "face": {
+                      "default": "camera",
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                    },
+                    "lookAt": {
+                      "default": "camera",
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                    },
+                    "emotion": {
+                      "default": "neutral",
+                      "type": "string",
+                      "enum": [
+                        "neutral",
+                        "annoyed",
+                        "smug",
+                        "surprised",
+                        "confused",
+                        "deadpan"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "actor",
+                    "anchor"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "props": {
+                "default": [],
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "prop": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                    },
+                    "at": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                    },
+                    "heldBy": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                    },
+                    "hand": {
+                      "default": "handR",
+                      "type": "string",
+                      "enum": [
+                        "handL",
+                        "handR"
+                      ]
+                    },
+                    "state": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                    }
+                  },
+                  "required": [
+                    "prop"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "actors"
+            ],
+            "additionalProperties": false
+          },
+          "beats": {
+            "minItems": 1,
+            "maxItems": 30,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                },
+                "camera": {
+                  "type": "object",
+                  "properties": {
+                    "preset": {
+                      "type": "string",
+                      "enum": [
+                        "establishing",
+                        "two_shot",
+                        "medium",
+                        "closeup",
+                        "reverse",
+                        "reaction",
+                        "insert"
+                      ]
+                    },
+                    "target": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                    },
+                    "secondary": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                    },
+                    "azimuthDeg": {
+                      "default": 0,
+                      "type": "number",
+                      "minimum": -60,
+                      "maximum": 60
+                    },
+                    "heightOffset": {
+                      "default": 0,
+                      "type": "number",
+                      "minimum": -0.8,
+                      "maximum": 1.5
+                    },
+                    "distanceScale": {
+                      "default": 1,
+                      "type": "number",
+                      "minimum": 0.6,
+                      "maximum": 1.8
+                    },
+                    "move": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "dolly",
+                            "pan"
+                          ]
+                        },
+                        "amount": {
+                          "type": "number",
+                          "minimum": -0.35,
+                          "maximum": 0.35
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "amount"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "preset",
+                    "target"
+                  ],
+                  "additionalProperties": false
+                },
+                "dialogue": {
+                  "type": "object",
+                  "properties": {
+                    "speaker": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220,
+                      "pattern": "[A-Za-z]"
+                    },
+                    "emotion": {
+                      "default": "neutral",
+                      "type": "string",
+                      "enum": [
+                        "neutral",
+                        "annoyed",
+                        "smug",
+                        "surprised",
+                        "confused",
+                        "deadpan"
+                      ]
+                    },
+                    "intensity": {
+                      "default": 1,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1.3
+                    },
+                    "delivery": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "leadSec": {
+                      "default": 0.12,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 4
+                    },
+                    "pauseAfterSec": {
+                      "default": 0.2,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 4
+                    },
+                    "preLapSec": {
+                      "default": 0,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1.5
+                    },
+                    "pauses": {
+                      "default": [],
+                      "maxItems": 6,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "afterWord": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "sec": {
+                            "type": "number",
+                            "minimum": 0.05,
+                            "maximum": 3
+                          }
+                        },
+                        "required": [
+                          "afterWord",
+                          "sec"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "emphasis": {
+                      "default": [],
+                      "maxItems": 6,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "cutOff": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 20,
+                      "pattern": "[A-Za-z]"
+                    }
+                  },
+                  "required": [
+                    "speaker",
+                    "text"
+                  ],
+                  "additionalProperties": false
+                },
+                "actions": {
+                  "default": [],
+                  "maxItems": 20,
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "clip": {
+                            "type": "string",
+                            "const": "look_at"
+                          },
+                          "actor": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "at": {
+                            "default": "beat.start",
+                            "type": "string",
+                            "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                          },
+                          "offsetSec": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": -3,
+                            "maximum": 10
+                          },
+                          "intensity": {
+                            "default": 1,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1.5
+                          },
+                          "target": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          }
+                        },
+                        "required": [
+                          "clip",
+                          "actor",
+                          "target"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "clip": {
+                            "type": "string",
+                            "const": "expression"
+                          },
+                          "actor": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "at": {
+                            "default": "beat.start",
+                            "type": "string",
+                            "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                          },
+                          "offsetSec": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": -3,
+                            "maximum": 10
+                          },
+                          "intensity": {
+                            "default": 1,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1.5
+                          },
+                          "emotion": {
+                            "type": "string",
+                            "enum": [
+                              "neutral",
+                              "annoyed",
+                              "smug",
+                              "surprised",
+                              "confused",
+                              "deadpan"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "clip",
+                          "actor",
+                          "emotion"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "clip": {
+                            "type": "string",
+                            "const": "walk"
+                          },
+                          "actor": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "at": {
+                            "default": "beat.start",
+                            "type": "string",
+                            "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                          },
+                          "offsetSec": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": -3,
+                            "maximum": 10
+                          },
+                          "intensity": {
+                            "default": 1,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1.5
+                          },
+                          "to": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "face": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "speed": {
+                            "default": 1,
+                            "type": "number",
+                            "minimum": 0.4,
+                            "maximum": 2
+                          }
+                        },
+                        "required": [
+                          "clip",
+                          "actor",
+                          "to"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "clip": {
+                            "type": "string",
+                            "const": "turn"
+                          },
+                          "actor": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "at": {
+                            "default": "beat.start",
+                            "type": "string",
+                            "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                          },
+                          "offsetSec": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": -3,
+                            "maximum": 10
+                          },
+                          "intensity": {
+                            "default": 1,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1.5
+                          },
+                          "face": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "durationSec": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 8
+                          }
+                        },
+                        "required": [
+                          "clip",
+                          "actor",
+                          "face"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "clip": {
+                            "type": "string",
+                            "const": "sit"
+                          },
+                          "actor": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "at": {
+                            "default": "beat.start",
+                            "type": "string",
+                            "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                          },
+                          "offsetSec": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": -3,
+                            "maximum": 10
+                          },
+                          "intensity": {
+                            "default": 1,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1.5
+                          },
+                          "durationSec": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 8
+                          }
+                        },
+                        "required": [
+                          "clip",
+                          "actor"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "clip": {
+                            "type": "string",
+                            "const": "head_tilt"
+                          },
+                          "actor": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "at": {
+                            "default": "beat.start",
+                            "type": "string",
+                            "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                          },
+                          "offsetSec": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": -3,
+                            "maximum": 10
+                          },
+                          "intensity": {
+                            "default": 1,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1.5
+                          },
+                          "direction": {
+                            "default": "left",
+                            "type": "string",
+                            "enum": [
+                              "left",
+                              "right"
+                            ]
+                          },
+                          "durationSec": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 8
+                          }
+                        },
+                        "required": [
+                          "clip",
+                          "actor"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "clip": {
+                            "type": "string",
+                            "const": "gesture"
+                          },
+                          "actor": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "at": {
+                            "default": "beat.start",
+                            "type": "string",
+                            "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                          },
+                          "offsetSec": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": -3,
+                            "maximum": 10
+                          },
+                          "intensity": {
+                            "default": 1,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1.5
+                          },
+                          "variant": {
+                            "default": "open",
+                            "type": "string",
+                            "enum": [
+                              "open",
+                              "point",
+                              "chop",
+                              "shrug",
+                              "hips",
+                              "raise",
+                              "chin"
+                            ]
+                          },
+                          "hand": {
+                            "type": "string",
+                            "enum": [
+                              "handL",
+                              "handR"
+                            ]
+                          },
+                          "target": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "durationSec": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 8
+                          }
+                        },
+                        "required": [
+                          "clip",
+                          "actor"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "clip": {
+                            "type": "string",
+                            "const": "freeze"
+                          },
+                          "actor": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "at": {
+                            "default": "beat.start",
+                            "type": "string",
+                            "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                          },
+                          "offsetSec": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": -3,
+                            "maximum": 10
+                          },
+                          "intensity": {
+                            "default": 1,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1.5
+                          },
+                          "durationSec": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 8
+                          }
+                        },
+                        "required": [
+                          "clip",
+                          "actor"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "clip": {
+                            "type": "string",
+                            "const": "blink"
+                          },
+                          "actor": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "at": {
+                            "default": "beat.start",
+                            "type": "string",
+                            "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                          },
+                          "offsetSec": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": -3,
+                            "maximum": 10
+                          },
+                          "intensity": {
+                            "default": 1,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1.5
+                          }
+                        },
+                        "required": [
+                          "clip",
+                          "actor"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "clip": {
+                            "type": "string",
+                            "const": "nod"
+                          },
+                          "actor": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "at": {
+                            "default": "beat.start",
+                            "type": "string",
+                            "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                          },
+                          "offsetSec": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": -3,
+                            "maximum": 10
+                          },
+                          "intensity": {
+                            "default": 1,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1.5
+                          },
+                          "durationSec": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 8
+                          }
+                        },
+                        "required": [
+                          "clip",
+                          "actor"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "clip": {
+                            "type": "string",
+                            "const": "shake_head"
+                          },
+                          "actor": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "at": {
+                            "default": "beat.start",
+                            "type": "string",
+                            "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                          },
+                          "offsetSec": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": -3,
+                            "maximum": 10
+                          },
+                          "intensity": {
+                            "default": 1,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1.5
+                          },
+                          "durationSec": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 8
+                          }
+                        },
+                        "required": [
+                          "clip",
+                          "actor"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "clip": {
+                            "type": "string",
+                            "const": "lean_in"
+                          },
+                          "actor": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "at": {
+                            "default": "beat.start",
+                            "type": "string",
+                            "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                          },
+                          "offsetSec": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": -3,
+                            "maximum": 10
+                          },
+                          "intensity": {
+                            "default": 1,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1.5
+                          },
+                          "durationSec": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 8
+                          }
+                        },
+                        "required": [
+                          "clip",
+                          "actor"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "clip": {
+                            "type": "string",
+                            "const": "react"
+                          },
+                          "actor": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "at": {
+                            "default": "beat.start",
+                            "type": "string",
+                            "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                          },
+                          "offsetSec": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": -3,
+                            "maximum": 10
+                          },
+                          "intensity": {
+                            "default": 1,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1.5
+                          },
+                          "variant": {
+                            "default": "recoil",
+                            "type": "string",
+                            "enum": [
+                              "recoil",
+                              "slump"
+                            ]
+                          },
+                          "durationSec": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 8
+                          }
+                        },
+                        "required": [
+                          "clip",
+                          "actor"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "clip": {
+                            "type": "string",
+                            "const": "move_prop"
+                          },
+                          "actor": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "at": {
+                            "default": "beat.start",
+                            "type": "string",
+                            "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                          },
+                          "offsetSec": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": -3,
+                            "maximum": 10
+                          },
+                          "intensity": {
+                            "default": 1,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1.5
+                          },
+                          "prop": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "to": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "hand": {
+                            "default": "handR",
+                            "type": "string",
+                            "enum": [
+                              "handL",
+                              "handR"
+                            ]
+                          },
+                          "durationSec": {
+                            "default": 1.4,
+                            "type": "number",
+                            "minimum": 0.8,
+                            "maximum": 6
+                          }
+                        },
+                        "required": [
+                          "clip",
+                          "actor",
+                          "prop",
+                          "to"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "clip": {
+                            "type": "string",
+                            "const": "grab"
+                          },
+                          "actor": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "at": {
+                            "default": "beat.start",
+                            "type": "string",
+                            "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                          },
+                          "offsetSec": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": -3,
+                            "maximum": 10
+                          },
+                          "intensity": {
+                            "default": 1,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1.5
+                          },
+                          "prop": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "hand": {
+                            "default": "handR",
+                            "type": "string",
+                            "enum": [
+                              "handL",
+                              "handR"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "clip",
+                          "actor",
+                          "prop"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "clip": {
+                            "type": "string",
+                            "const": "place"
+                          },
+                          "actor": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "at": {
+                            "default": "beat.start",
+                            "type": "string",
+                            "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                          },
+                          "offsetSec": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": -3,
+                            "maximum": 10
+                          },
+                          "intensity": {
+                            "default": 1,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1.5
+                          },
+                          "prop": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "to": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          }
+                        },
+                        "required": [
+                          "clip",
+                          "actor",
+                          "prop",
+                          "to"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "clip": {
+                            "type": "string",
+                            "const": "bite"
+                          },
+                          "actor": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "at": {
+                            "default": "beat.start",
+                            "type": "string",
+                            "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                          },
+                          "offsetSec": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": -3,
+                            "maximum": 10
+                          },
+                          "intensity": {
+                            "default": 1,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1.5
+                          },
+                          "prop": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "durationSec": {
+                            "type": "number",
+                            "minimum": 0.1,
+                            "maximum": 8
+                          }
+                        },
+                        "required": [
+                          "clip",
+                          "actor",
+                          "prop"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "clip": {
+                            "type": "string",
+                            "const": "slap"
+                          },
+                          "actor": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "at": {
+                            "default": "beat.start",
+                            "type": "string",
+                            "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                          },
+                          "offsetSec": {
+                            "default": 0,
+                            "type": "number",
+                            "minimum": -3,
+                            "maximum": 10
+                          },
+                          "intensity": {
+                            "default": 1,
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1.5
+                          },
+                          "target": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                          },
+                          "hand": {
+                            "default": "handR",
+                            "type": "string",
+                            "enum": [
+                              "handL",
+                              "handR"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "clip",
+                          "actor",
+                          "target"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "props": {
+                  "default": [],
+                  "maxItems": 10,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "prop": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                      },
+                      "state": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+                      },
+                      "at": {
+                        "default": "beat.start",
+                        "type": "string",
+                        "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                      },
+                      "offsetSec": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": -3,
+                        "maximum": 10
+                      }
+                    },
+                    "required": [
+                      "prop",
+                      "state"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "sfx": {
+                  "default": [],
+                  "maxItems": 10,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "enum": [
+                          "step",
+                          "tin_pop",
+                          "tin_set",
+                          "mug_set",
+                          "kettle_click",
+                          "kettle_boil",
+                          "crunch",
+                          "slap",
+                          "door",
+                          "clock_tick",
+                          "whoosh",
+                          "blip"
+                        ]
+                      },
+                      "at": {
+                        "default": "beat.start",
+                        "type": "string",
+                        "pattern": "^(beat\\.(start|end)|dialogue\\.(start|end)|word:[A-Za-z'’-]+)$"
+                      },
+                      "offsetSec": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": -3,
+                        "maximum": 10
+                      },
+                      "gainDb": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": -30,
+                        "maximum": 6
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "holdSec": {
+                  "default": 0,
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 6
+                },
+                "waitForActions": {
+                  "default": false,
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "camera"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "set",
+          "lighting",
+          "stage",
+          "beats"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "captions": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "centerY": {
+          "default": 0.735,
+          "type": "number",
+          "minimum": 0.55,
+          "maximum": 0.8
+        },
+        "left": {
+          "default": 0.07,
+          "type": "number",
+          "minimum": 0.04,
+          "maximum": 0.2
+        },
+        "right": {
+          "default": 0.13,
+          "type": "number",
+          "minimum": 0.08,
+          "maximum": 0.25
+        },
+        "fontScale": {
+          "default": 1,
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 1.3
+        }
+      },
+      "additionalProperties": false
+    },
+    "output": {
+      "default": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30
+      },
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number",
+          "const": 1080
+        },
+        "height": {
+          "type": "number",
+          "const": 1920
+        },
+        "fps": {
+          "anyOf": [
+            {
+              "type": "number",
+              "const": 24
+            },
+            {
+              "type": "number",
+              "const": 25
+            },
+            {
+              "type": "number",
+              "const": 30
+            },
+            {
+              "type": "number",
+              "const": 60
+            }
+          ]
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "fps"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "seed",
+    "style",
+    "cast",
+    "scenes"
+  ],
+  "additionalProperties": false
+}

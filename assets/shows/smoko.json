@@ -1,0 +1,44 @@
+{
+  "id": "smoko",
+  "premise": "An original Australian workplace comedy set in an office kitchen, where very small problems are treated as very large ones.",
+  "cast": [
+    {
+      "id": "wally",
+      "asset": "wombat-v1",
+      "voice": "wally-au",
+      "role": "A wombat who takes break-room politics far too seriously."
+    },
+    {
+      "id": "pip",
+      "asset": "cockatoo-v1",
+      "voice": "pip-au",
+      "role": "A dry cockatoo who has seen it all before. Perches on the fridge or the counter."
+    },
+    {
+      "id": "moira",
+      "asset": "moira-v1",
+      "voice": "moira",
+      "role": "Runs facilities as if the office were a cruise ship."
+    },
+    {
+      "id": "teddy",
+      "asset": "teddy-v1",
+      "voice": "teddy",
+      "role": "Has been on probation for eleven years and is still trying to impress."
+    },
+    {
+      "id": "gus",
+      "asset": "gus-v1",
+      "voice": "gus",
+      "role": "Works in accounts and says very little, quietly."
+    }
+  ],
+  "set": "office-kitchen-v1",
+  "style": "smoko-retro",
+  "guidance": [
+    "Use two or three of the cast in one episode.",
+    "Give the lead a visible physical action.",
+    "Birds perch on counter_perch, counter_mid or fridge_top. Everyone else stands on the floor.",
+    "Hands reach about 0.6 m, so a character must stand at table_behind to handle the tin or its lid."
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "office-kitchen-v1",
+  "name": "Office kitchenette",
+  "builder": "officeKitchen",
+  "bounds": { "min": [-2.6, 0, -1.6], "max": [2.6, 2.7, 2.6] },
+  "cameraBounds": { "min": [-2.5, 0.25, -0.4], "max": [2.5, 2.5, 7.5] },
+  "anchors": {
+    "table_behind": { "pos": [0.75, 0, -0.14], "yawDeg": 0 },
+    "door": { "pos": [-1.78, 0, -1.3], "yawDeg": 25 },
+    "mark_left": { "pos": [-0.75, 0, 0.35], "yawDeg": 0 },
+    "mark_centre": { "pos": [-0.1, 0, 0.35], "yawDeg": 0 },
+    "counter_front": { "pos": [0.35, 0, -0.55], "yawDeg": 180 },
+    "counter_perch": { "pos": [1.5, 0.83, -1.22], "yawDeg": -14 },
+    "counter_mid": { "pos": [0.98, 0.83, -1.22], "yawDeg": -10 },
+    "fridge_top": { "pos": [-0.68, 0.97, -1.12], "yawDeg": 6 },
+    "chair_seat": { "pos": [2.15, 0.36, 0.85], "yawDeg": -60 },
+    "table_back": { "pos": [0.75, 0, 0.0], "yawDeg": 0 },
+    "table_side_left": { "pos": [-0.12, 0, 0.24], "yawDeg": 12 },
+    "table_side_right": { "pos": [1.48, 0, 0.3], "yawDeg": -12 },
+    "chat_left": { "pos": [-0.72, 0, 0.62], "yawDeg": 34 },
+    "chat_right": { "pos": [0.06, 0, 0.62], "yawDeg": -26 }
+  },
+  "surfaces": {
+    "table_centre": { "pos": [0.75, 0.46, 0.37], "yawDeg": 0 },
+    "table_left": { "pos": [0.42, 0.46, 0.42], "yawDeg": 12 },
+    "table_right": { "pos": [1.08, 0.46, 0.42], "yawDeg": -10 },
+    "tin_top": { "pos": [0.75, 0.615, 0.37], "yawDeg": 0 },
+    "in_tin": { "pos": [0.75, 0.575, 0.37], "yawDeg": 0 },
+    "counter_left": { "pos": [0.14, 0.83, -1.15], "yawDeg": 0 },
+    "counter_kettle": { "pos": [0.46, 0.83, -1.2], "yawDeg": 0 },
+    "counter_right": { "pos": [1.72, 0.83, -1.12], "yawDeg": 0 },
+    "offstage": { "pos": [0, -5, 0], "yawDeg": 0 }
+  },
+  "props": {
+    "biscuit_tin": {
+      "home": "table_centre",
+      "grip": [0, 0.08, 0],
+      "focus": [0, 0.12, 0],
+      "size": 0.34,
+      "movable": true,
+      "states": ["empty", "full"],
+      "sounds": { "place": "tin_set" }
+    },
+    "biscuit_tin_lid": {
+      "home": "tin_top",
+      "grip": [0, 0.1, 0],
+      "focus": [0, 0.02, 0],
+      "size": 0.34,
+      "movable": true,
+      "states": ["default"],
+      "sounds": { "lift": "tin_pop", "place": "tin_set" }
+    },
+    "mug": {
+      "home": "counter_left",
+      "grip": [0, 0.09, 0],
+      "focus": [0, 0.08, 0],
+      "hold": [0, -0.075, 0.15],
+      "size": 0.2,
+      "movable": true,
+      "states": ["default", "steaming"],
+      "sounds": { "place": "mug_set" }
+    },
+    "biscuit": {
+      "home": "offstage",
+      "grip": [0, 0, 0],
+      "focus": [0, 0, 0],
+      "hold": [0, 0.03, 0.09],
+      "size": 0.14,
+      "movable": true,
+      "states": ["whole", "bitten"]
+    },
+    "kettle": {
+      "home": "counter_kettle",
+      "grip": [0, 0.24, 0],
+      "focus": [0, 0.14, 0],
+      "size": 0.34,
+      "movable": false,
+      "states": ["off", "boiling"],
+      "sounds": { "states": { "off": "kettle_click" }, "loops": { "boiling": "kettle_boil" } }
+    },
+    "door": {
+      "fixed": [-1.78, 0, -1.6],
+      "grip": [0.3, 0.7, 0.05],
+      "focus": [0, 0.9, 0],
+      "size": 1.4,
+      "movable": false,
+      "states": ["closed", "open"],
+      "sounds": { "states": { "open": "door", "closed": "door" } }
+    },
+    "fridge": {
+      "fixed": [-0.68, 0, -1.2],
+      "grip": [0.25, 0.6, 0.4],
+      "focus": [0, 0.5, 0.3],
+      "size": 1.0,
+      "movable": false,
+      "states": ["default"]
+    },
+    "noticeboard": {
+      "fixed": [0.0, 1.55, -1.58],
+      "grip": [0, 0, 0],
+      "focus": [0, 0, 0],
+      "size": 0.7,
+      "movable": false,
+      "states": ["default"]
+    }
+  },
+  "lighting": {
+    "morning": {
+      "sky": "#dfeef0",
+      "ground": "#8a7355",
+      "ambient": 1.55,
+      "sun": "#ffe2b0",
+      "sunIntensity": 2.5,
+      "sunPos": [2.6, 4.2, 4.2],
+      "fill": "#9fd0d8",
+      "fillIntensity": 0.55,
+      "window": "#ffe9b8"
+    },
+    "afternoon": {
+      "sky": "#f3e3cf",
+      "ground": "#7d5f45",
+      "ambient": 1.4,
+      "sun": "#ffc88a",
+      "sunIntensity": 2.7,
+      "sunPos": [-3.0, 3.6, 4.0],
+      "fill": "#8fc0cc",
+      "fillIntensity": 0.6,
+      "window": "#ffcf8a"
+    },
+    "overcast": {
+      "sky": "#d5e2e6",
+      "ground": "#7a756a",
+      "ambient": 1.9,
+      "sun": "#e9eef0",
+      "sunIntensity": 1.5,
+      "sunPos": [1.2, 5, 3.4],
+      "fill": "#b6cfd6",
+      "fillIntensity": 0.4,
+      "window": "#d9e6ea"
+    }
+  }
+}

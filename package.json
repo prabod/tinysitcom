@@ -1,0 +1,60 @@
+{
+  "name": "tinysitcom",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sitcoms as code. Write JSON, get a finished vertical cartoon with voices, lip-sync, captions and sound.",
+  "keywords": [
+    "animation",
+    "cartoon",
+    "threejs",
+    "low-poly",
+    "text-to-speech",
+    "lip-sync",
+    "video",
+    "agent-skill"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/prabod/tinysitcom#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prabod/tinysitcom.git"
+  },
+  "bugs": "https://github.com/prabod/tinysitcom/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "doctor": "node src/cli/doctor.ts",
+    "setup:voices": "node src/cli/setup-voices.ts",
+    "setup:browser": "playwright install chromium",
+    "preview": "node src/cli/preview.ts",
+    "render": "node src/cli/render.ts",
+    "validate": "node src/cli/validate.ts",
+    "generate": "node src/cli/generate.ts",
+    "schema": "node src/cli/schema.ts",
+    "catalog": "node src/cli/catalog.ts",
+    "format": "biome check --write .",
+    "lint": "biome check .",
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "check": "npm run lint && npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@fontsource/lilita-one": "5.3.1",
+    "onnxruntime-node": "1.31.1",
+    "phonemizer": "1.2.1",
+    "rhubarb-lip-sync-wasm": "0.1.8",
+    "three": "0.188.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "26.6.12",
+    "@types/three": "0.188.0",
+    "playwright": "1.66.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}

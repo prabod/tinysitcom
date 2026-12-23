@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>tinysitcom preview</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark}body{margin:0;background:#15201f;color:#efe6cd;font:15px/1.5 system-ui,sans-serif;display:grid;grid-template-columns:auto minmax(220px,360px);gap:28px;justify-content:center;align-items:start;padding:20px}
+canvas{height:calc(100vh - 116px);aspect-ratio:9/16;border-radius:8px;display:block}#bar{display:flex;gap:8px;align-items:center;margin-top:12px}input[type=range]{flex:1;accent-color:#ffc64a;min-width:80px}
+button{background:#2f6469;color:inherit;border:0;border-radius:6px;padding:7px 13px;font:inherit;cursor:pointer}button:hover{background:#3b777b}button:focus-visible{outline:2px solid #ffc64a}
+h1{font-size:19px;margin:0 0 4px}#shots{list-style:none;padding:0;margin:16px 0}#shots button{width:100%;text-align:left;background:none;border-radius:4px;padding:5px 8px;font-variant-numeric:tabular-nums}#shots button[aria-current=true]{background:#2f6469}#at{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:760px){body{grid-template-columns:1fr;padding:12px}canvas{height:auto;width:100%}}
+</style></head>
+<body><main><canvas id="out"></canvas><div id="bar"><button type="button" id="play">Play</button><button type="button" id="back" aria-label="Previous frame">‹</button><button type="button" id="fwd" aria-label="Next frame">›</button><input id="seek" type="range" min="0" value="0" aria-label="Frame"><span id="at"></span></div></main>
+<aside><h1 id="title">Loading…</h1><div id="info"></div><ol id="shots"></ol><button type="button" id="reload">Recompile episode</button><p id="msg" role="status"></p></aside><script type="module" src="/src/render/preview.ts"></script></body>
+</html>

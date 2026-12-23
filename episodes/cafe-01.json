@@ -1,0 +1,354 @@
+{
+  "$schema": "../assets/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "smoko-001",
+  "title": "The emergency meeting",
+  "seed": 17,
+  "style": "smoko-retro",
+  "cast": [
+    {
+      "id": "wally",
+      "asset": "wombat-v1",
+      "voice": "wally-au"
+    },
+    {
+      "id": "pip",
+      "asset": "cockatoo-v1",
+      "voice": "pip-au"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "kitchen",
+      "set": "office-kitchen-v1",
+      "lighting": "morning",
+      "stage": {
+        "actors": [
+          {
+            "actor": "wally",
+            "anchor": "table_behind",
+            "lookAt": "biscuit_tin"
+          },
+          {
+            "actor": "pip",
+            "anchor": "counter_perch",
+            "face": "camera",
+            "lookAt": "wally",
+            "emotion": "deadpan"
+          }
+        ],
+        "props": [
+          {
+            "prop": "biscuit_tin",
+            "state": "empty"
+          },
+          {
+            "prop": "biscuit",
+            "heldBy": "pip",
+            "state": "whole",
+            "hand": "handL"
+          },
+          {
+            "prop": "door",
+            "state": "closed"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "id": "open",
+          "camera": {
+            "preset": "establishing",
+            "target": "wally",
+            "azimuthDeg": 20,
+            "move": {
+              "kind": "dolly",
+              "amount": 0.1
+            }
+          },
+          "actions": [
+            {
+              "actor": "wally",
+              "clip": "move_prop",
+              "prop": "biscuit_tin_lid",
+              "to": "table_left",
+              "offsetSec": 0.45,
+              "durationSec": 1.5
+            },
+            {
+              "actor": "wally",
+              "clip": "look_at",
+              "target": "biscuit_tin",
+              "offsetSec": 1.6
+            },
+            {
+              "actor": "wally",
+              "clip": "lean_in",
+              "offsetSec": 1.3,
+              "durationSec": 1.0,
+              "intensity": 0.35
+            }
+          ],
+          "holdSec": 2.3
+        },
+        {
+          "id": "empty",
+          "camera": {
+            "preset": "insert",
+            "target": "biscuit_tin",
+            "azimuthDeg": -10,
+            "move": {
+              "kind": "dolly",
+              "amount": 0.12
+            },
+            "heightOffset": 0.55
+          },
+          "holdSec": 1.0,
+          "actions": [
+            {
+              "actor": "wally",
+              "clip": "look_at",
+              "target": "camera",
+              "offsetSec": 0.55
+            }
+          ]
+        },
+        {
+          "id": "accusation",
+          "camera": {
+            "preset": "medium",
+            "target": "wally",
+            "azimuthDeg": 33
+          },
+          "dialogue": {
+            "speaker": "wally",
+            "text": "Right. Nobody leaves. There were six biscuits in here this morning.",
+            "emotion": "annoyed",
+            "delivery": "grave, like a detective",
+            "leadSec": 0.3,
+            "pauseAfterSec": 0.35,
+            "pauses": [
+              {
+                "afterWord": "Right",
+                "sec": 0.2
+              },
+              {
+                "afterWord": "leaves",
+                "sec": 0.25
+              }
+            ],
+            "emphasis": ["nobody", "six"]
+          },
+          "actions": [
+            {
+              "actor": "wally",
+              "clip": "look_at",
+              "target": "camera"
+            },
+            {
+              "actor": "wally",
+              "clip": "gesture",
+              "variant": "chop",
+              "at": "word:nobody",
+              "offsetSec": -0.15,
+              "durationSec": 1.1
+            },
+            {
+              "actor": "wally",
+              "clip": "gesture",
+              "variant": "point",
+              "target": "biscuit_tin",
+              "hand": "handL",
+              "at": "word:six",
+              "offsetSec": -0.2,
+              "durationSec": 1.5
+            }
+          ]
+        },
+        {
+          "id": "reveal",
+          "camera": {
+            "preset": "closeup",
+            "target": "wally",
+            "azimuthDeg": 20
+          },
+          "dialogue": {
+            "speaker": "pip",
+            "text": "You ate five of them.",
+            "emotion": "deadpan",
+            "delivery": "flat, not looking up",
+            "leadSec": 0.2,
+            "pauseAfterSec": 0.95,
+            "emphasis": ["five"]
+          },
+          "actions": [
+            {
+              "actor": "wally",
+              "clip": "look_at",
+              "target": "pip",
+              "at": "word:ate"
+            },
+            {
+              "actor": "wally",
+              "clip": "expression",
+              "emotion": "surprised",
+              "at": "word:five",
+              "offsetSec": 0.1
+            },
+            {
+              "actor": "wally",
+              "clip": "freeze",
+              "at": "word:five",
+              "offsetSec": 0.3,
+              "durationSec": 1.6
+            }
+          ]
+        },
+        {
+          "id": "defence",
+          "camera": {
+            "preset": "closeup",
+            "target": "wally",
+            "azimuthDeg": 22,
+            "distanceScale": 1.1,
+            "move": {
+              "kind": "dolly",
+              "amount": 0.16
+            }
+          },
+          "dialogue": {
+            "speaker": "wally",
+            "text": "That's not the point. I'm investigating the sixth.",
+            "emotion": "deadpan",
+            "delivery": "dignified, talking himself into it",
+            "leadSec": 0.35,
+            "pauseAfterSec": 0.15,
+            "pauses": [
+              {
+                "afterWord": "point",
+                "sec": 0.3
+              }
+            ],
+            "emphasis": ["not", "sixth"]
+          },
+          "actions": [
+            {
+              "actor": "wally",
+              "clip": "look_at",
+              "target": "camera"
+            },
+            {
+              "actor": "wally",
+              "clip": "blink",
+              "offsetSec": 0.1
+            },
+            {
+              "actor": "wally",
+              "clip": "expression",
+              "emotion": "smug",
+              "at": "word:investigating",
+              "offsetSec": -0.1
+            },
+            {
+              "actor": "wally",
+              "clip": "gesture",
+              "variant": "raise",
+              "at": "word:investigating",
+              "offsetSec": -0.1,
+              "durationSec": 1.6
+            }
+          ]
+        },
+        {
+          "id": "crunch",
+          "camera": {
+            "preset": "reaction",
+            "target": "wally",
+            "azimuthDeg": 15
+          },
+          "actions": [
+            {
+              "actor": "pip",
+              "clip": "bite",
+              "prop": "biscuit",
+              "offsetSec": 0.35
+            },
+            {
+              "actor": "wally",
+              "clip": "freeze",
+              "offsetSec": 0.1,
+              "durationSec": 1.4
+            },
+            {
+              "actor": "wally",
+              "clip": "expression",
+              "emotion": "deadpan",
+              "offsetSec": 0.8
+            },
+            {
+              "actor": "wally",
+              "clip": "look_at",
+              "target": "pip",
+              "offsetSec": 0.95
+            }
+          ],
+          "holdSec": 1.5
+        },
+        {
+          "id": "sixth",
+          "camera": {
+            "preset": "two_shot",
+            "target": "wally",
+            "secondary": "pip",
+            "azimuthDeg": -15,
+            "distanceScale": 0.9
+          },
+          "actions": [
+            {
+              "actor": "wally",
+              "clip": "expression",
+              "emotion": "annoyed",
+              "offsetSec": 0.35
+            },
+            {
+              "actor": "pip",
+              "clip": "bite",
+              "prop": "biscuit",
+              "offsetSec": 0.25,
+              "durationSec": 1.1
+            },
+            {
+              "actor": "pip",
+              "clip": "look_at",
+              "target": "camera",
+              "offsetSec": 1.0
+            },
+            {
+              "actor": "pip",
+              "clip": "blink",
+              "offsetSec": 1.5
+            },
+            {
+              "actor": "wally",
+              "clip": "look_at",
+              "target": "camera",
+              "offsetSec": 1.25
+            }
+          ],
+          "sfx": [
+            {
+              "id": "clock_tick",
+              "offsetSec": 1.7
+            }
+          ],
+          "holdSec": 2.2
+        }
+      ]
+    }
+  ],
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  }
+}

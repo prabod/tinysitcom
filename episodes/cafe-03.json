@@ -1,0 +1,483 @@
+{
+  "$schema": "../assets/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "smoko-003",
+  "title": "The vote",
+  "seed": 41,
+  "style": "smoko-retro",
+  "cast": [
+    {
+      "id": "moira",
+      "asset": "moira-v1",
+      "voice": "moira"
+    },
+    {
+      "id": "teddy",
+      "asset": "teddy-v1",
+      "voice": "teddy"
+    },
+    {
+      "id": "gus",
+      "asset": "gus-v1",
+      "voice": "gus"
+    }
+  ],
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "scenes": [
+    {
+      "id": "kitchen",
+      "set": "office-kitchen-v1",
+      "lighting": "morning",
+      "stage": {
+        "actors": [
+          {
+            "actor": "moira",
+            "anchor": "table_side_left",
+            "face": "camera",
+            "lookAt": "biscuit_tin",
+            "emotion": "neutral"
+          },
+          {
+            "actor": "teddy",
+            "anchor": "table_back",
+            "face": "camera",
+            "lookAt": "biscuit_tin",
+            "emotion": "deadpan"
+          },
+          {
+            "actor": "gus",
+            "anchor": "table_side_right",
+            "face": "camera",
+            "lookAt": "biscuit_tin",
+            "emotion": "deadpan"
+          }
+        ],
+        "props": [
+          {
+            "prop": "biscuit_tin",
+            "state": "empty"
+          },
+          {
+            "prop": "biscuit",
+            "at": "in_tin",
+            "state": "whole"
+          },
+          {
+            "prop": "door",
+            "state": "closed"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "id": "situation",
+          "camera": {
+            "preset": "establishing",
+            "target": "teddy",
+            "azimuthDeg": 0,
+            "distanceScale": 0.92,
+            "move": {
+              "kind": "dolly",
+              "amount": 0.1
+            }
+          },
+          "dialogue": {
+            "speaker": "teddy",
+            "text": "Right. We have a situation.",
+            "emotion": "deadpan",
+            "delivery": "grave, chairing a crisis meeting",
+            "leadSec": 0.7,
+            "pauseAfterSec": 0.3,
+            "pauses": [
+              {
+                "afterWord": "Right",
+                "sec": 0.2
+              }
+            ]
+          },
+          "actions": [
+            {
+              "actor": "teddy",
+              "clip": "move_prop",
+              "prop": "biscuit_tin_lid",
+              "to": "table_left",
+              "offsetSec": 0.5,
+              "durationSec": 1.5
+            },
+            {
+              "actor": "teddy",
+              "clip": "look_at",
+              "target": "camera",
+              "at": "word:situation"
+            }
+          ]
+        },
+        {
+          "id": "one",
+          "camera": {
+            "preset": "insert",
+            "target": "biscuit_tin",
+            "azimuthDeg": -8,
+            "heightOffset": 0.45,
+            "move": {
+              "kind": "dolly",
+              "amount": 0.12
+            }
+          },
+          "dialogue": {
+            "speaker": "teddy",
+            "text": "One biscuit. Three of us.",
+            "emotion": "deadpan",
+            "leadSec": 0.2,
+            "pauseAfterSec": 0.25,
+            "pauses": [
+              {
+                "afterWord": "biscuit",
+                "sec": 0.2
+              }
+            ],
+            "emphasis": ["one", "three"]
+          }
+        },
+        {
+          "id": "adults",
+          "camera": {
+            "preset": "medium",
+            "target": "moira",
+            "azimuthDeg": 14
+          },
+          "dialogue": {
+            "speaker": "moira",
+            "text": "We're adults. Let's vote on it.",
+            "emotion": "smug",
+            "delivery": "reasonable, very pleased with the idea",
+            "leadSec": 0.25,
+            "pauseAfterSec": 0.3,
+            "emphasis": ["vote"]
+          },
+          "actions": [
+            {
+              "actor": "moira",
+              "clip": "look_at",
+              "target": "camera"
+            },
+            {
+              "actor": "moira",
+              "clip": "gesture",
+              "variant": "open",
+              "at": "word:adults",
+              "offsetSec": -0.1,
+              "durationSec": 1.5
+            },
+            {
+              "actor": "teddy",
+              "clip": "look_at",
+              "target": "moira"
+            }
+          ]
+        },
+        {
+          "id": "vote_one",
+          "camera": {
+            "preset": "medium",
+            "target": "teddy",
+            "azimuthDeg": -6,
+            "distanceScale": 0.86
+          },
+          "dialogue": {
+            "speaker": "teddy",
+            "text": "All in favour of me?",
+            "emotion": "smug",
+            "delivery": "confident",
+            "leadSec": 0.2,
+            "pauseAfterSec": 1.15,
+            "emphasis": ["me"]
+          },
+          "actions": [
+            {
+              "actor": "teddy",
+              "clip": "look_at",
+              "target": "camera"
+            },
+            {
+              "actor": "teddy",
+              "clip": "gesture",
+              "variant": "raise",
+              "at": "word:all",
+              "durationSec": 2.2
+            },
+            {
+              "actor": "teddy",
+              "clip": "look_at",
+              "target": "moira",
+              "at": "dialogue.end",
+              "offsetSec": 0.15
+            },
+            {
+              "actor": "teddy",
+              "clip": "look_at",
+              "target": "gus",
+              "at": "dialogue.end",
+              "offsetSec": 0.6
+            },
+            {
+              "actor": "teddy",
+              "clip": "expression",
+              "emotion": "confused",
+              "at": "dialogue.end",
+              "offsetSec": 0.6
+            }
+          ],
+          "sfx": [
+            {
+              "id": "clock_tick",
+              "at": "dialogue.end",
+              "offsetSec": 0.4
+            }
+          ]
+        },
+        {
+          "id": "vote_two",
+          "camera": {
+            "preset": "closeup",
+            "target": "moira",
+            "azimuthDeg": 12
+          },
+          "dialogue": {
+            "speaker": "moira",
+            "text": "All in favour of me?",
+            "emotion": "smug",
+            "delivery": "even more confident",
+            "leadSec": 0.2,
+            "pauseAfterSec": 1.05,
+            "emphasis": ["me"]
+          },
+          "actions": [
+            {
+              "actor": "moira",
+              "clip": "look_at",
+              "target": "camera"
+            },
+            {
+              "actor": "moira",
+              "clip": "gesture",
+              "variant": "raise",
+              "at": "word:all",
+              "durationSec": 2.1
+            },
+            {
+              "actor": "moira",
+              "clip": "look_at",
+              "target": "teddy",
+              "at": "dialogue.end",
+              "offsetSec": 0.2
+            },
+            {
+              "actor": "moira",
+              "clip": "expression",
+              "emotion": "annoyed",
+              "at": "dialogue.end",
+              "offsetSec": 0.5
+            }
+          ],
+          "sfx": [
+            {
+              "id": "clock_tick",
+              "at": "dialogue.end",
+              "offsetSec": 0.4
+            }
+          ]
+        },
+        {
+          "id": "theft",
+          "camera": {
+            "preset": "insert",
+            "target": "biscuit_tin",
+            "azimuthDeg": 8,
+            "heightOffset": 0.35
+          },
+          "holdSec": 1.35,
+          "actions": [
+            {
+              "actor": "gus",
+              "clip": "grab",
+              "prop": "biscuit",
+              "hand": "handR",
+              "offsetSec": 0.45
+            },
+            {
+              "actor": "gus",
+              "clip": "look_at",
+              "target": "biscuit_tin"
+            },
+            {
+              "actor": "teddy",
+              "clip": "look_at",
+              "target": "moira"
+            },
+            {
+              "actor": "moira",
+              "clip": "look_at",
+              "target": "teddy"
+            }
+          ]
+        },
+        {
+          "id": "tie",
+          "camera": {
+            "preset": "two_shot",
+            "target": "moira",
+            "azimuthDeg": 0,
+            "secondary": "teddy"
+          },
+          "dialogue": {
+            "speaker": "teddy",
+            "text": "So it's a tie.",
+            "emotion": "annoyed",
+            "leadSec": 0.2,
+            "pauseAfterSec": 1.6,
+            "emphasis": ["tie"]
+          },
+          "actions": [
+            {
+              "actor": "moira",
+              "clip": "nod",
+              "at": "word:tie",
+              "durationSec": 0.6
+            },
+            {
+              "actor": "gus",
+              "clip": "bite",
+              "prop": "biscuit",
+              "at": "dialogue.end",
+              "offsetSec": 0.15
+            },
+            {
+              "actor": "teddy",
+              "clip": "expression",
+              "emotion": "surprised",
+              "at": "dialogue.end",
+              "offsetSec": 0.6
+            },
+            {
+              "actor": "moira",
+              "clip": "expression",
+              "emotion": "surprised",
+              "at": "dialogue.end",
+              "offsetSec": 0.65
+            },
+            {
+              "actor": "teddy",
+              "clip": "look_at",
+              "target": "gus",
+              "at": "dialogue.end",
+              "offsetSec": 0.75
+            },
+            {
+              "actor": "moira",
+              "clip": "look_at",
+              "target": "gus",
+              "at": "dialogue.end",
+              "offsetSec": 0.85
+            }
+          ]
+        },
+        {
+          "id": "early",
+          "camera": {
+            "preset": "closeup",
+            "target": "gus",
+            "azimuthDeg": -12,
+            "distanceScale": 1.12
+          },
+          "dialogue": {
+            "speaker": "gus",
+            "text": "I voted early.",
+            "emotion": "deadpan",
+            "delivery": "completely calm",
+            "leadSec": 0.55,
+            "pauseAfterSec": 0.7,
+            "emphasis": ["early"]
+          },
+          "actions": [
+            {
+              "actor": "gus",
+              "clip": "look_at",
+              "target": "camera"
+            },
+            {
+              "actor": "gus",
+              "clip": "blink",
+              "offsetSec": 0.25
+            },
+            {
+              "actor": "gus",
+              "clip": "expression",
+              "emotion": "smug",
+              "at": "dialogue.end",
+              "offsetSec": 0.15
+            }
+          ]
+        },
+        {
+          "id": "result",
+          "camera": {
+            "preset": "establishing",
+            "target": "teddy",
+            "azimuthDeg": 0,
+            "distanceScale": 0.9,
+            "move": {
+              "kind": "dolly",
+              "amount": 0.08
+            }
+          },
+          "holdSec": 2.3,
+          "actions": [
+            {
+              "actor": "teddy",
+              "clip": "expression",
+              "emotion": "deadpan",
+              "offsetSec": 0.1
+            },
+            {
+              "actor": "moira",
+              "clip": "expression",
+              "emotion": "annoyed",
+              "offsetSec": 0.1
+            },
+            {
+              "actor": "gus",
+              "clip": "bite",
+              "prop": "biscuit",
+              "offsetSec": 0.45,
+              "durationSec": 1.1
+            },
+            {
+              "actor": "moira",
+              "clip": "look_at",
+              "target": "camera",
+              "offsetSec": 1.2
+            },
+            {
+              "actor": "teddy",
+              "clip": "look_at",
+              "target": "camera",
+              "offsetSec": 1.35
+            },
+            {
+              "actor": "teddy",
+              "clip": "react",
+              "variant": "slump",
+              "offsetSec": 1.4,
+              "durationSec": 0.9
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

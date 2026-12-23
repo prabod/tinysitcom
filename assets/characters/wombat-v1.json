@@ -1,0 +1,37 @@
+{
+  "id": "wombat-v1",
+  "name": "Wally",
+  "species": "wombat",
+  "description": "Wally: a stout, over-serious wombat.",
+  "builder": "wombat",
+  "captionColor": "#ffc64a",
+  "dims": {
+    "height": 1.32,
+    "eyeHeight": 1.05,
+    "faceHalfHeight": 0.33,
+    "halfWidth": 0.5,
+    "hip": 0.18,
+    "shoulderHeight": 0.68,
+    "armLength": 0.4,
+    "stride": 0.62,
+    "walkSpeed": 0.95
+  },
+  "palette": {
+    "fur": "#cf8b3b",
+    "furDark": "#a5672a",
+    "furLight": "#edc384",
+    "paw": "#6e4322",
+    "nose": "#33211c",
+    "ear": "#d98f78",
+    "eye": "#fffaf0",
+    "pupil": "#1d1512",
+    "brow": "#54301a",
+    "mouth": "#3a1216",
+    "tongue": "#cf5c5c",
+    "teeth": "#fff6e0",
+    "collar": "#f4efe0",
+    "tie": "#1f6a58",
+    "badge": "#fdf6e3",
+    "accent": "#e8543f"
+  }
+}
