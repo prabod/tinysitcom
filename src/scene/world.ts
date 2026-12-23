@@ -140,7 +140,8 @@ export class World {
       propSize: (prop) => need(set.props, prop, 'prop').size,
     });
     const { rise, fov, shiftY } = framing;
-    let { look, span } = framing;
+    let { look } = framing;
+    let span = Math.max(framing.span, (framing.width ?? 0) / aspect);
     if (c.move?.kind === 'dolly') span *= 1 - c.move.amount * smooth(u);
     if (c.move?.kind === 'pan')
       look = [look[0] + c.move.amount * (smooth(u) - 0.5) * span * aspect, look[1], look[2]];

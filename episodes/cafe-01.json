@@ -60,11 +60,12 @@
           "camera": {
             "preset": "establishing",
             "target": "wally",
-            "azimuthDeg": 20,
+            "azimuthDeg": -22,
             "move": {
               "kind": "dolly",
               "amount": 0.1
-            }
+            },
+            "distanceScale": 1.12
           },
           "actions": [
             {
@@ -301,7 +302,7 @@
             "target": "wally",
             "secondary": "pip",
             "azimuthDeg": -15,
-            "distanceScale": 0.9
+            "distanceScale": 1.0
           },
           "actions": [
             {

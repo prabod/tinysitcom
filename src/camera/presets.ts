@@ -10,6 +10,8 @@ export interface Framing {
   look: Vec3;
   /** Metres of the scene that fit in the height of the frame. */
   span: number;
+  /** Metres that must fit across the frame. Widens the shot when `span` alone would crop the subject. */
+  width?: number;
   /** Camera height above the look point, relative to its distance. */
   rise: number;
   /** Vertical field of view in degrees. */
@@ -48,8 +50,15 @@ const PRESETS = {
     summary: 'Wide shot of the subject and the room.',
     subject: 'actor',
     frame(ctx) {
-      const { height } = ctx.dims(ctx.spec.target);
-      return { look: above(ctx, height * 0.62), span: height * 2.05, rise: 0.2, fov: 34, shiftY: 0 };
+      const { height, halfWidth } = ctx.dims(ctx.spec.target);
+      return {
+        look: above(ctx, height * 0.62),
+        span: height * 2.05,
+        width: halfWidth * 4,
+        rise: 0.2,
+        fov: 34,
+        shiftY: 0,
+      };
     },
   },
   two_shot: {
@@ -67,7 +76,8 @@ const PRESETS = {
       const across = apart + da.halfWidth + db.halfWidth;
       return {
         look,
-        span: Math.max(across / ctx.aspect, da.height * 1.45),
+        span: da.height * 1.45,
+        width: across * 1.08,
         rise: 0.1,
         fov: 28,
         shiftY: 0.07,
@@ -78,34 +88,55 @@ const PRESETS = {
     summary: 'Waist up.',
     subject: 'actor',
     frame(ctx) {
-      const { height, eyeHeight } = ctx.dims(ctx.spec.target);
-      return { look: above(ctx, eyeHeight * 0.93), span: height * 1.32, rise: 0.12, fov: 30, shiftY: 0.15 };
+      const { height, eyeHeight, halfWidth } = ctx.dims(ctx.spec.target);
+      return {
+        look: above(ctx, eyeHeight * 0.93),
+        span: height * 1.32,
+        width: halfWidth * 2.7,
+        rise: 0.12,
+        fov: 30,
+        shiftY: 0.15,
+      };
     },
   },
   closeup: {
     summary: 'Head and shoulders.',
     subject: 'actor',
     frame(ctx) {
-      const { eyeHeight, faceHalfHeight } = ctx.dims(ctx.spec.target);
+      const { eyeHeight, faceHalfHeight, halfWidth } = ctx.dims(ctx.spec.target);
       const look = above(ctx, eyeHeight * 0.98);
-      return { look, span: faceHalfHeight * 3.95, rise: 0.04, fov: 26, shiftY: 0.165 };
+      return {
+        look,
+        span: faceHalfHeight * 3.95,
+        width: halfWidth * 2.35,
+        rise: 0.04,
+        fov: 26,
+        shiftY: 0.165,
+      };
     },
   },
   reverse: {
     summary: 'Low angle, looking up at the subject.',
     subject: 'actor',
     frame(ctx) {
-      const { height, eyeHeight } = ctx.dims(ctx.spec.target);
-      return { look: above(ctx, eyeHeight * 0.95), span: height * 1.12, rise: -0.12, fov: 30, shiftY: 0.14 };
+      const { height, eyeHeight, halfWidth } = ctx.dims(ctx.spec.target);
+      return {
+        look: above(ctx, eyeHeight * 0.95),
+        span: height * 1.12,
+        width: halfWidth * 2.6,
+        rise: -0.12,
+        fov: 30,
+        shiftY: 0.14,
+      };
     },
   },
   reaction: {
     summary: 'Tight on a silent face.',
     subject: 'actor',
     frame(ctx) {
-      const { eyeHeight, faceHalfHeight } = ctx.dims(ctx.spec.target);
+      const { eyeHeight, faceHalfHeight, halfWidth } = ctx.dims(ctx.spec.target);
       const look = above(ctx, eyeHeight * 0.99);
-      return { look, span: faceHalfHeight * 3.6, rise: 0.02, fov: 24, shiftY: 0.11 };
+      return { look, span: faceHalfHeight * 3.6, width: halfWidth * 2.2, rise: 0.02, fov: 24, shiftY: 0.11 };
     },
   },
   insert: {

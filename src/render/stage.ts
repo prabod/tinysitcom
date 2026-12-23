@@ -8,6 +8,7 @@ import { World } from '../scene/world.ts';
 import type { Timeline, Vec3 } from '../schema/timeline.ts';
 import { SET_BUILDERS } from '../sets/index.ts';
 import type { SetInstance } from '../sets/types.ts';
+import { aimCamera } from './camera.ts';
 import { drawCaption, FONT, type Rect } from './captions.ts';
 import { buildLights } from './lights.ts';
 import { PostPass } from './post.ts';
@@ -159,14 +160,7 @@ export class Stage {
       o.rotation.y = yaw;
       report.props[id] = o.position.toArray() as Vec3;
     }
-    const c = w.camera(t);
-    this.#camera.fov = c.fov;
-    this.#camera.aspect = this.#tl.width / this.#tl.height;
-    this.#camera.position.set(...c.pos);
-    this.#camera.lookAt(...c.look);
-    this.#camera.setViewOffset(1000, 1000, 0, c.shiftY * 1000, 1000, 1000);
-    this.#camera.updateProjectionMatrix();
-    this.#camera.updateMatrixWorld(true);
+    aimCamera(this.#camera, w.camera(t), this.#tl.width, this.#tl.height);
     for (const [id, rig] of Object.entries(this.#rigs))
       if (report.actors[id]) {
         const pts = rig.faceCorners().map((p) => p.project(this.#camera));

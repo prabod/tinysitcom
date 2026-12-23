@@ -297,7 +297,8 @@
           "camera": {
             "preset": "reaction",
             "target": "pip",
-            "azimuthDeg": -4
+            "azimuthDeg": -4,
+            "distanceScale": 1.3
           },
           "actions": [
             {

@@ -50,14 +50,14 @@ export function buildOfficeKitchen(light: Lighting): SetInstance {
   );
   floor.castShadow = false;
   add(floor);
-  // Back wall with an opening for the door (x -2.25 to -1.31).
+  // Back wall with an opening for the door (x -2.25 to -1.31). Tall enough to fill the top of a wide shot.
   const wall = flat(C.wall);
   const dado = flat(C.dado);
   const rail = flat(C.rail);
   add(
-    mesh(box(4.0, 2.8, 0.1), wall, [0.7, 1.4, -1.65]),
-    mesh(box(0.55, 2.8, 0.1), wall, [-2.52, 1.4, -1.65]),
-    mesh(box(0.95, 1.1, 0.1), wall, [-1.78, 2.25, -1.65]),
+    mesh(box(4.0, 3.8, 0.1), wall, [0.7, 1.9, -1.65]),
+    mesh(box(0.55, 3.8, 0.1), wall, [-2.52, 1.9, -1.65]),
+    mesh(box(0.95, 2.1, 0.1), wall, [-1.78, 2.75, -1.65]),
   );
   add(
     mesh(box(3.92, 0.75, 0.03), dado, [0.7, 0.375, -1.59]),
@@ -67,7 +67,7 @@ export function buildOfficeKitchen(light: Lighting): SetInstance {
   );
   // Side walls cast no shadow; low sun would otherwise black out half the room.
   for (const s of [-1, 1]) {
-    const w = mesh(box(0.1, 2.8, 5), wall, [2.75 * s, 1.4, 0.9]);
+    const w = mesh(box(0.1, 3.8, 5), wall, [2.75 * s, 1.9, 0.9]);
     w.castShadow = false;
     add(w);
   }
